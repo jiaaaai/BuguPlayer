@@ -23,7 +23,7 @@ if metadata.is_file():
         raise ValueError("Song details refer to files outside the packaged TXT library")
     scores[METADATA_FILE]=metadata
 folder=root/'dist'/'BuguPlayer'
-archive=root/'BuguPlayer-1.1.0-Windows-x64.zip'
+archive=root/'BuguPlayer-1.1.1-Windows-x64.zip'
 with pefile.PE(str(folder/'BuguPlayer.exe')) as exe:
     resources=[r for r in exe.DIRECTORY_ENTRY_RESOURCE.entries if r.id==pefile.RESOURCE_TYPE['RT_MANIFEST']]
     manifest=resources[0].directory.entries[0].directory.entries[0].data.struct

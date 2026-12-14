@@ -38,7 +38,7 @@ class TestFeedback(unittest.TestCase):
 
     def test_tracks_at_different_sizes(self):
         for w,h in [(800,600),(1366,768),(1920,1080),(3840,2160)]:
-            for layout in (defaults(),dict(defaults(),width=8.9,spacing=8.9,line=81.5)):
+            for layout in (defaults(),dict(defaults(),width=4.8,spacing=7,line=78,height=52)):
                 o=self.make_overlay(w,h,layout)
                 count=len(o.canvas.find_all())
                 for i in [0,3,3,6,2,5,1,4]:

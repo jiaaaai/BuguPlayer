@@ -1,4 +1,4 @@
-布谷播放器  BuguPlayer 1.1.0
+布谷播放器  BuguPlayer 1.1.1
 Windows x64 便携版
 
 【游戏内自动演奏的原理与风险】

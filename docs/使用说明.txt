@@ -1,0 +1,71 @@
+布谷播放器  BuguPlayer 1.1.0
+Windows x64 便携版
+
+【游戏内自动演奏的原理与风险】
+自动演奏会先检查前台窗口标题是否匹配，再通过 Windows 的 SendInput 接口，按曲谱节奏模拟按下和松开琴键。这一过程不读写游戏进程内存，不向游戏进程注入代码，也不修改游戏文件。
+我自己一直在用这个功能，目前没有被封号。但这只是我的个人经历。部分游戏禁止自动按键，仍有封号风险。请先确认游戏规则，谨慎使用。
+
+开始使用
+请把整个压缩包解压到有写入权限的文件夹，再双击 BuguPlayer.exe。保留同目录的 _internal 和 source 文件夹。程序使用 Microsoft Edge WebView2 运行时，无需另外安装 Python。播放器直接读取 source 里的曲谱。如果该目录不存在，启动时会创建空曲库。
+
+启动与教程
+双击 BuguPlayer.exe 时默认请求管理员权限。若 Windows 显示用户账户控制提示，请先确认文件来源可信，取消授权将不会启动。请勿在其他人可以修改的目录运行此版本。
+播放器默认在启动时打开使用教程。勾选「不再显示」后立即记住选择。点击左下角「使用教程」随时重看，取消勾选即可恢复启动提示。教程中的七个键使用本地音量和当前键位，点击试听不会发送游戏按键。
+
+如何选择演奏输出
+本地笛声适合练习、试听和曲谱编辑，无需打开游戏。点击「曲谱编辑」调整音高、位置和时长，编辑时只在本地试听。
+游戏演奏使用游戏内的乐器发声。自动模式向游戏发送按键，手动模式由你按键，播放器提供提示并按设置转换键位。右下角可切换输出，切到游戏演奏后进度归零，可重新选择起点。
+
+选曲与播放
+点击曲目选中，按空格或点击底部播放按钮。拖动底部的音符密度条可从任意位置起播。切换演奏方式会暂停并保留进度。上一首、下一首按当前列表顺序选曲。
+自动演奏按谱面时间精确播放，不提供游戏悬浮窗。
+手动演奏按真实键位发音，不会纠正错音或等待补弹。选好曲目后点击手动演奏，选择下落式或七行谱，音块碰线时按下对应键，长条结束时松开。默认键位为 A S D F J K L，可在设置中修改。
+程序每次启动都默认本地笛声。主界面底部可以拖动滑条或用滚轮调音量，点击喇叭静音或恢复，音量只影响本地输出。设置中选择简体中文或 English 并保存后立即切换。
+七键映射
+在设置里点击格子，按字母或主键盘数字。连续输入会自动移到下一格。选了同排已用的键时，两格会互换。点击保存生效。
+上排「我按的键」用于本地手动演奏、游戏手动演奏、谱面提示和判定。下排「游戏乐器键位」填写游戏中 do 到 ti 实际绑定的七个键，默认为 ASDFJKL。游戏自动演奏只用下排。旧版自定义键位会保留在上排，若曾修改游戏内绑定，请核对下排。
+例如上排 QWERTYU，下排 ASDFJKL。在「手动演奏」中选择「游戏演奏」并点击播放，倒计时结束且游戏在前台时，按 Q 会按下游戏的 A，松开 Q 会释放 A。只改变播放器设置，不修改游戏自身的绑定。两排相同的键不需转发。暂停、编辑布局、离开目标窗口或结束演奏时停止映射。进入聊天或输入文字之前请先暂停。
+
+游戏演奏
+打开游戏乐器后，在播放器右下角选择游戏演奏，点击播放，在 3 秒内切到目标窗口。默认匹配标题关键字“星布谷地”，可在设置中修改。游戏窗口失焦时演奏会停止。要重新定位，可切回播放器调整进度后再播放。
+自动模式会向匹配的前台游戏窗口发送按键。仅在游戏规则允许时使用。窗口标题不匹配、程序权限不同或游戏不接受模拟输入均可能导致无法演奏。
+手动模式由玩家自己按键，映射仅在演奏期间生效。建议使用无边框窗口模式。F7 切换提示显示，F8 打开下落谱布局编辑，再按一次保存。可拖动音轨，调整宽度、速度、透明度和提示偏移。游戏七行谱共用下落谱速度、透明度和偏移。
+游戏内的手动下落谱会按起音判定，按键时间与提示线之差在 45、90、150 毫秒以内依次为 Perfect、Great、Good，错键或漏按为 Miss 并中断连击。评级和连击数在对应琴键旁弹出，× 表示当前连击数。EARLY 表示偏早，LATE 表示偏晚。长音只判起音，同音重复需要松开重按，曲谱不会等待。F8 调整提示提前量会同步调整判定时机。结束时显示各档次数和最高连击。
+仅在目标游戏位于前台时读取七个绑定键的按下状态，不记录按键历史。判定由播放器本地计算，与游戏本身的得分无关。
+两种游戏模式均可按 F9 暂停或继续，Esc 停止。手动与自动的提示样式互不干扰。
+
+管理曲谱
+点击导入曲谱，可以一次选择多个数字简谱 TXT、布谷琴谱 JSON、时间轴 JSON 或 MIDI 文件。内容完全相同的文件会跳过。导入 MIDI 时先推荐可能的旋律轨道和通道，可以换轨试听。智能七音改编会跳过鼓轨，从同时发声的音里选出连贯的单声部，分乐句移调，必要时压缩音域。也可以切换原始八度折叠试听。和弦、半音和跨八度旋律无法完全还原。确认后转换为可编辑的 TXT，原文件不变。
+选择「导入曲谱 → 从布谷小调导入」，粘贴 https://bugu-tunes.yixiaojiu.top/song?id=… 形式的公开竖笛曲谱链接。解析时会联网读取公开曲目列表，按链接提取一首，试听后点击「导入这首歌」保存到本地。重复链接或相同音符时间轴会跳过。
+点击曲目右端的更多按钮可改曲名、BPM、拍号，导出为 TXT，或移入回收目录。固定时间码曲谱使用底部倍速调节。收藏和最近播放自动保存在本机。手动放入文件后点击搜索框旁的刷新按钮。
+
+分享布谷小调曲谱
+先保存修改，再打开曲目右侧的更多菜单。选「导出布谷 JSON」保存到曲库以外，或选「复制 JSON」后粘贴至 https://bugu-tunes.yixiaojiu.top/import 。导出在本地完成，不会上传或发布。
+使用标准键位 ASDFJKL，0 代表休止，- 代表延音。网站格式采用 20 至 400 范围的整数 BPM，曲名不超过 80 个 UTF-16 单元，谱面最多 20000 字符。不规则节奏可能量化，导出后会提示最大音符时间偏差。末拍不足一拍时补休止。
+
+编辑曲谱
+在曲库选好要改的曲目，点击左侧曲谱编辑，也可在编辑界面点新建。单击空白位置添加音符，拖动音块改变音高和位置，拖动右边缘改变长度，右键删除。延长或右移音符时后面的音符会自动顺移。滚轮移动时间轴，Ctrl 加滚轮缩放，Shift 加单击定位。编辑时仅在本地试听。
+Ctrl+Z 撤销，Ctrl+Y 重做，Ctrl+S 保存。TXT 可以覆盖保存，其他格式会另存为新的 TXT。谱头可写 @title、@bpm、@meter。数字 1 至 7 对应七个音，0 为休止，- 为延长，冒号后的时值以八分音符为单位。
+
+示例
+@title 练习
+@bpm 120
+@meter 4/4
+[1] 1:2 2:1 3:1 5:2 0:2
+[2] 3:2 2:2 1:2 -:2
+
+数据与备份
+source 存放曲谱，source/.song-details.json 保存曲目信息修改，source/.trash 为移出的曲谱。preferences.json 保存偏好、最近播放和收藏。overlay-layout.json 保存游戏谱面布局。升级前请备份这些文件。分发时请使用未运行的干净压缩包，不要携带个人数据和未经授权的曲谱。
+
+
+Quick start
+In-game Auto mode and account risk
+Auto mode checks the foreground window title, then uses the Windows SendInput API to simulate key presses and releases in time with the score. It does not read or write game process memory, inject code into the game, or modify game files.
+I use this feature regularly and haven’t been banned so far. That’s just my experience. Some games prohibit automated input and may ban your account. Check the game’s rules before using Auto mode and proceed with caution.
+
+Extract the whole ZIP into a writable folder and run BuguPlayer.exe. Keep _internal and source beside it. The player reads scores directly from source and creates an empty library if the folder is missing. The executable requests administrator privileges. Only approve trusted copies in a folder others cannot modify. Open Quick guide at the bottom left to change whether it appears on startup. Microsoft Edge WebView2 is required. Open 设置, select English under 语言 and click 保存.
+Use Local flute to practice and preview edits in Score editor without opening the game. Select Game to play the in-game instrument. Auto plays the score. Manual translates the keys you press while showing a guide.
+In Settings, set My keys to the seven keys you play and In-game instrument keys to the actual game bindings in do–ti order (default ASDFJKL). Manual translates the top row to the bottom row during active game play. Auto uses the bottom row. Pause before typing in chat.
+Select a song and press Space to play. Drag the progress bar to seek. Use the speaker and volume slider for local playback. In Manual mode, follow the falling notes or the seven-row guide with A S D F J K L. Game playback requires a matching foreground window. Only use automated input where permitted. F9 pauses and Esc stops game playback.
+In the in-game falling guide, Perfect, Great and Good allow 45, 90 and 150 ms of onset error. Grades and combo counts appear by the corresponding key. Wrong or missed notes break your combo. Timing follows the visual offset. Hold releases are not scored.
+Import a local file or paste a public Bugu Tunes recorder song link. For MIDI, audition the suggested track and compare the two seven-note arrangements. Confirm to save an editable local TXT. After saving edits, open the song menu to export TXT, export Bugu Tunes JSON or copy JSON for the website's import page. BuguPlayer does not publish songs.

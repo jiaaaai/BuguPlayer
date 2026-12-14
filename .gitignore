@@ -1,0 +1,47 @@
+# Local data. Only publish TXT scores and their musical metadata.
+source/
+!/app/source/
+/app/source/*
+!/app/source/*.txt
+personal/
+.trash/
+preferences.json
+overlay-layout*.json
+.song-details.json
+!/app/source/.song-details.json
+.playback-modes.json
+*.mid
+*.midi
+*.log
+*.bak
+*.tmp
+.env
+.env.*
+
+# Python
+/env/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# PyInstaller and release archives
+/build/
+/dist/
+/BuguPlayer/
+_internal/
+*.spec
+*.exe
+*.zip
+*.sha256
+
+# Editors and OS files
+.idea/
+.vscode/
+Thumbs.db
+Desktop.ini
+.DS_Store
+

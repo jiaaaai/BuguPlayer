@@ -1,0 +1,62 @@
+#apmint .gain{display:flex;align-items:center;gap:7px;flex:none}
+#apmint .gain button{width:24px;color:var(--mint)}
+#apmint .gain.silent button,#apmint .gain.silent span{color:var(--dim)}
+#apmint .gain span{font-size:12px;color:var(--sub);width:34px;text-align:right}
+#apmint #ap-volume{width:clamp(72px,9vw,126px);height:24px;background:transparent;appearance:none;cursor:pointer}
+#apmint #ap-volume::-webkit-slider-runnable-track{height:4px;background:linear-gradient(to right,var(--mint) var(--amount),#46545b var(--amount));border-radius:4px}
+#apmint #ap-volume::-webkit-slider-thumb{appearance:none;width:12px;height:12px;background:var(--mint);border-radius:50%;margin-top:-4px}
+#apmint .silent #ap-volume{opacity:.42}
+#apmint .sources{display:grid;gap:10px}
+#apmint .sources button,#apmint .preview{border:1px solid #334147;background:#162026;display:flex;align-items:center;justify-content:flex-start;gap:16px;padding:16px;text-align:left;border-radius:12px}
+#apmint .sources button:hover{border-color:var(--mint);background:#17312f}
+#apmint .sources svg{width:23px;height:23px;color:var(--mint)}
+#apmint .sources small,#apmint .preview small{display:block;color:#a6b6c0;margin-top:4px;font-size:12px}
+#apmint .preview{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}
+#apmint .preview strong{font-size:17px;overflow-wrap:anywhere}
+#apmint .preview button{grid-column:2;grid-row:1/3;color:var(--mint);background:#203537}
+#apmint .box:has(#ap-userkeys){gap:9px;width:min(450px,100%);padding-block:14px}
+#apmint .box .keys input[readonly]{cursor:pointer;caret-color:transparent;font-weight:600}
+#apmint .box .keys input[readonly]:focus{outline:2px solid var(--mint);background:#284345}
+#apmint .box #ap-gamekeys input{color:#a8c9ff}
+#apmint .box:has(#ap-userkeys) p{line-height:1.5}
+#apmint .exports button{flex:1;background:#263338;color:var(--mint)}
+#apmint .box:has(.guide){width:min(572px,100%);padding:18px 24px 22px;gap:13px}
+#apmint .guide section{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:15px 0;border-top:1px solid #344047}
+#apmint .guide{border-bottom:1px solid #344047}
+#apmint .guide section>span{display:grid;place-items:center;width:32px;height:32px;background:#203b39;color:var(--mint);border-radius:10px}
+#apmint .guide h3{font-size:15px;font-weight:600;margin:2px 0 6px}
+#apmint .guide p{font-size:13px;line-height:1.65;color:#bfccd3}
+#apmint .guide-pads{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+#apmint .guide-pads button{flex-direction:column;gap:1px;background:#141b20;border:1px solid #364148;border-bottom:3px solid var(--tone);min-height:54px;color:var(--tone)}
+#apmint .guide-pads button:hover{background:#2a343a;border-color:var(--tone)}
+#apmint .guide-pads button:active{transform:translateY(2px)}
+#apmint .guide-pads small{color:#b0bec7;font-size:11px}
+#apmint .guide-shortcuts{display:flex;align-items:center;flex-wrap:wrap;gap:8px 17px;margin-top:11px;color:#bccbd3;font-size:12px}
+#apmint .guide-shortcuts kbd{display:inline-block;margin-right:6px;border:1px solid #404d54;padding:1px 6px;background:#171d21;border-radius:5px;color:#e7eff3;font:600 12px/18px "Segoe UI"}
+#apmint .box .guide-option{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:34px}
+#apmint #ap-guide-hide{width:16px;height:16px;accent-color:var(--mint);cursor:pointer}
+@media (max-height:650px){
+ #apmint .box:has(#ap-userkeys){gap:6px;padding-block:10px}
+ #apmint .box:has(.guide){gap:8px;padding-block:12px}
+ #apmint .guide section{padding:10px 0}
+ #apmint .guide p{line-height:1.5}
+}
+#apmint .box select,#apmint .box label,#apmint .box .sub{min-width:0;overflow-wrap:anywhere}
+#apmint .box select{display:block;text-overflow:ellipsis}
+#apmint[lang=en] .brand small{display:none}
+#apmint[lang=en] .side button{padding-inline:10px;gap:8px}
+#apmint[lang=en] .side{padding-inline:10px}
+#apmint[lang=en] .side button span{font-size:13px}
+#apmint .name{font-weight:500}
+@container ap (max-width:980px){
+ #apmint .transport{gap:10px;padding-inline:14px}
+ #apmint .seek{gap:8px}
+ #apmint .playerBtns{gap:4px}
+ #apmint .selects{gap:6px}
+ #apmint .device{padding-left:6px}
+ #apmint .gain{gap:4px}
+ #apmint .gain span{display:none}
+ #apmint .device svg{display:none}
+ #apmint[lang=en] .side button{padding-inline:5px}
+}
+
